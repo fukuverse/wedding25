@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Влад & Диана — Свадебное приглашение</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            font-family: 'Georgia', serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+            /* Натуральный, благородный цвет шалфея */
+            background-color: #e2e7e1;
+            color: #3d4a3e;
+        }
+
+        /* КОНТЕЙНЕР ДЛЯ ПАДАЮЩИХ ПРИРОДНЫХ ЭЛЕМЕНТОВ */
+        .falling-container { 
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            width: 100vw; 
+            height: 100vh; 
+            pointer-events: none; 
+            z-index: 1; 
+        }
+        
+        /* Стили для листочков и веточек */
+        .eco-item { 
+            position: absolute; 
+            top: -40px; 
+            pointer-events: none; 
+            animation: ecoFall linear infinite; 
+            opacity: 0;
+            user-select: none;
+        }
+        
+        /* Плавное, естественное падение листьев на ветру */
+        @keyframes ecoFall {
+            0% { transform: translateY(0) translateX(0) rotate(0deg) scale(0.8); opacity: 0; }
+            20% { opacity: 0.7; }
+            85% { opacity: 0.7; }
+            100% { transform: translateY(105vh) translateX(40px) rotate(220deg) scale(1.1); opacity: 0; }
+        }
+
+        .wrapper { 
+            width: 100%; 
+            max-width: 420px; 
+            min-height: 100vh; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            padding: 20px 15px; 
+            z-index: 10; 
+        }
+        
+        /* ЭКРАНЫ */
+        .screen { display: none; width: 100%; text-align: center; }
+        .screen.active { 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            animation: smoothUp 0.9s cubic-bezier(0.2, 1, 0.3, 1) forwards; 
+        }
+        @keyframes smoothUp { 
+            from { opacity: 0; transform: translateY(25px); } 
+            to { opacity: 1; transform: translateY(0); } 
+        }
+
+        /* КАРТОЧКА В ЭКО-СТИЛЕ */
+        .eco-card {
+            width: 100%;
+            background: #ffffff;
+            border: 1px solid #cbd4ca;
+            border-radius: 20px;
+            padding: 45px 22px;
+            box-shadow: 0 12px 30px rgba(61, 74, 62, 0.05);
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+
+        .monogram {
+            font-size: 1.5rem;
+            color: #607261;
+            font-style: italic;
+            letter-spacing: 2px;
+            border-bottom: 1px solid #cbd4ca;
+            padding-bottom: 6px;
+            width: fit-content;
+            margin: 0 auto;
+        }
+
+        .tagline { font-size: 0.75rem; letter-spacing: 3px; color: #7a8a7b; text-transform: uppercase; font-family: sans-serif; }
+        .guest-name { font-size: 2.1rem; font-weight: 400; color: #2d362e; }
+        
+        /* МАТОВАЯ КНОПКА ЦВЕТА ХВОИ */
+        .btn-eco {
+            background: #607261;
+            color: #ffffff;
+            border: none;
+            padding: 16px 40px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            border-radius: 4px;
+            font-family: sans-serif;
+        }
+        .btn-eco:hover { 
+            background: #4a594b;
+            transform: translateY(-1px);
+            box-shadow: 0 5px 15px rgba(96, 114, 97, 0.3);
+        }
+
+        .invitation-text {
+            font-size: 0.95rem;
+            line-height: 1.7;
+            color: #4e5c4f;
+        }
+        
+        /* СТИЛЬНЫЙ СВЕТЛЫЙ ТАЙМЕР */
+        .timer-section { 
+            background: #f8faf7; 
+            padding: 20px 10px; 
+            border-radius: 12px; 
+            border: 1px dashed #cbd4ca;
+        }
+        .timer-row { display: flex; justify-content: center; gap: 14px; }
+        .time-cell { display: flex; flex-direction: column; min-width: 50px; }
+        .val { font-size: 1.6rem; font-weight: bold; color: #607261; }
+        .lbl { font-size: 0.65rem; color: #7a8a7b; margin-top: 4px; text-transform: uppercase; font-family: sans-serif; }
+        .sep { font-size: 1.4rem; color: #cbd4ca; align-self: center; margin-top: -14px; }
+
+        /* ИНФО-СЕТКА */
+        .details-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; text-align: left; }
+        .details-box { 
+            padding: 16px 12px; font-size: 0.9rem; background: #f8faf7; 
+            border: 1px solid #eef2ed; border-radius: 8px; color: #3d4a3e; line-height: 1.5;
+        }
+        .details-box h4 { font-size: 0.7rem; letter-spacing: 1.5px; margin-bottom: 6px; color: #607261; text-transform: uppercase; font-family: sans-serif; }
+        .full-width { grid-column: span 2; text-align: center; }
+        
+        .btn-map {
+            display: inline-block; background: transparent; color: #607261; border: 1px solid #607261;
+            padding: 8px 20px; font-size: 0.75rem; margin-top: 10px; text-decoration: none; border-radius: 4px; transition: all 0.2s; font-family: sans-serif;
+        }
+        .btn-map:hover { background: #607261; color: #ffffff; }
+
+        /* RSVP */
+        .rsvp-section { background: #f8faf7; border: 1px solid #eef2ed; padding: 20px 15px; border-radius: 12px; }
+        .rsvp-buttons { display: flex; gap: 12px; justify-content: center; margin-top: 16px; }
+        .rsvp-btn { padding: 12px 0; cursor: pointer; font-size: 0.8rem; width: 46%; font-weight: bold; border-radius: 4px; transition: all 0.2s; font-family: sans-serif; }
+        .btn-yes { background: #607261; color: #ffffff; border: none; }
+        .btn-yes:hover { background: #4a594b; }
+        .btn-no { background: transparent; color: #7a8a7b; border: 1px solid #cbd4ca; }
+        .btn-no:hover { background: rgba(0,0,0,0.02); }
+        
+        .status-msg { margin-top: 12px; font-size: 0.85rem; display: none; color: #607261; font-weight: bold; font-family: sans-serif; }
+    </style>
+</head>
+<body>
+
+    <!-- ЗДЕСЬ ПАДАЮТ ЭКОВАЙБ-ВЕЩИ (ЛИСТЬЯ, ВЕТОЧКИ, ЦВЕТЫ) -->
+    <div class="falling-container" id="eco-space"></div>
+
+    <div class="wrapper">
+        <!-- ЭКРАН 1 -->
+        <div id="scr-envelope" class="screen active">
+            <div class="eco-card">
+                <div class="monogram">V & D</div>
+                <div class="tagline">ПРИГЛАШЕНИЕ НА СВАДЬБУ</div>
+                <h1 class="guest-name">Дорогой Гость</h1>
+                <button class="btn-eco" onclick="openEco()">Открыть</button>
+            </div>
+        </div>
+
+        <!-- ЭКРАН 2 -->
+        <div id="scr-main" class="screen">
+            <div class="eco-card">
+                <div class="monogram">Влад & Диана</div>
+                <div class="tagline" style="margin-bottom: -10px;">ЖДЕМ ВАС НА ТОРЖЕСТВЕ</div>
+                
+                <p class="invitation-text">
+                    В гармонии, уюте и тепле мы хотим сделать самый важный шаг в нашей жизни. Будем счастливы, если вы проведёте этот день вместе с нами!
+                </p>
+                
+                <!-- ТАЙМЕР -->
+                <div class="timer-section">
+                    <div class="timer-row">
+                        <div class="time-cell"><span id="days">00</span><span class="lbl">дней</span></div>
+                        <div class="sep">:</div>
+                        <div class="time-cell"><span id="hours">00</span><span class="lbl">часов</span></div>
+                        <div class="sep">:</div>
+                        <div class="time-cell"><span id="minutes">00</span><span class="lbl">минут</span></div>
+                        <div class="sep">:</div>
+                        <div class="time-cell"><span id="seconds">00</span><span class="lbl">секунд</span></div>
+                    </div>
+                </div>
+
+                <!-- ИНФО -->
+                <div class="details-grid">
+                    <div class="details-box">
+                        <h4>ДАТА</h4>
+                        <strong style="color: #2d362e;">20 Сентября</strong><br>2027 года
+                    </div>
+                    <div class="details-box">
+                        <h4>ПРОГРАММА</h4>
+                        Никах — 14:00<br>Банкет — 18:00
+                    </div>
+                    <div class="details-box full-width">
+                        <h4>ЛОКАЦИЯ</h4>
+                        Зал торжеств «Жемчужина»<br>
+                        <span style="font-size: 0.8rem; opacity: 0.8;">г. Ташкент, ул. Навои, д. 12</span><br>
+                        <a href="https://maps.google.com" target="_blank" class="btn-map">Посмотреть карту</a>
+                    </div>
+                </div>
+
+                <!-- RSVP -->
+                <div class="rsvp-section">
+                    <div style="font-weight: bold; color: #2d362e; font-size: 1rem;">Подтверждение участия</div>
+                    <p style="font-size: 0.75rem; color: #7a8a7b; margin-top: 4px;">Пожалуйста, ответьте до 01.09.2027</p>
+                    <div class="rsvp-buttons">
+                        <button class="rsvp-btn btn-yes" onclick="reply('Да')">Я приду</button>
+                        <button class="rsvp-btn btn-no" onclick="reply('Нет')">Не смогу</button>
+                    </div>
+                    <div class="status-msg" id="status-text"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openEco() { 
+            document.getElementById('scr-envelope').classList.remove('active'); 
+            document.getElementById('scr-main').classList.add('active'); 
+        }
+
+        function reply(ans) { 
+            const t = document.getElementById('status-text'); 
+            t.style.display = 'block'; 
+            t.innerHTML = ans === 'Да' ? "Прекрасно! Очень ждём встречи с вами! 🌿" : "Жаль, что вы не сможете прийти. Спасибо за ответ."; 
+        }
+        
+        // Обратный отсчет
+        const eventDate = new Date("Sep 20, 2027 14:00:00").getTime();
+        function updateTimer() {
+            const diff = eventDate - new Date().getTime();
+            if (diff <= 0) { document.querySelector(".timer-row").innerHTML = "<div>ДОБРО ПОЖАЛОВАТЬ! 💚</div>"; return; }
+            const d = Math.floor(diff/(1000*60*60*24)), h = Math.floor((diff%(1000*60*60*24))/(1000*60*60)), m = Math.floor((diff%(1000*60))/(1000*60)), s = Math.floor((diff%(1000*60))/1000);
+            document.getElementById("days").innerText = String(d).padStart(2,'0'); document.getElementById("hours").innerText = String(h).padStart(2,'0'); document.getElementById("minutes").innerText = String(m).padStart(2,'0'); document.getElementById("seconds").innerText = String(s).padStart(2,'0');
+        }
+        setInterval(updateTimer, 1000); updateTimer();
+
+        // Падающие эко-предметы
+        // 🌿 - веточка эвкалипта, 🍃 - листик на ветру, ✨ - искорка, 💮 - белый цветок
+        const ecoItems = ['🌿', '🍃', '✨', '💮', '♡'];
+
+        function spawnEco() {
+            const space = document.getElementById('eco-space'); if(!space) return;
+            const item = document.createElement('div'); item.className = 'eco-item';
+            item.innerText = ecoItems[Math.floor(Math.random() * ecoItems.length)];
+            item.style.left = Math.random() * 100 + 'vw'; 
+            item.style.fontSize = (Math.random() * 12 + 15) + 'px'; 
+            
+            const duration = Math.random() * 4 + 5; // Падение от 5 до 9 сек
+            item.style.animationDuration = duration + 's';
+            
+            space.appendChild(item); 
+            setTimeout(() => { item.remove(); }, duration * 1000);
+        }
+        setInterval(spawnEco, 400);
+    </script>
+</body>
+</html>
